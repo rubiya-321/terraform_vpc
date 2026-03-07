@@ -13,9 +13,9 @@ resource "aws_internet_gateway" "gateway" {
 }
 
 resource "aws_subnet" "public_subnet" {
-  count=length(var.subnet_cidr_block)
+  count=length(var.public_subnet_cidr_block)
   vpc_id     = aws_vpc.main.id
-  cidr_block = var.subnet_cidr_block[count.index]
+  cidr_block = var.var.public_subnet_cidr_block[count.index]
   availability_zone = local.az_names[count.index]
    
     tags = merge (
@@ -24,6 +24,38 @@ resource "aws_subnet" "public_subnet" {
    Name = "${var.project}-${var.environment}-public-${local.az_names[count.index]}" #roboshop-dev-public-us-east-1a
 
    },
-   var.subnet_tags
+   var.public_subnet_tags
+  )
+}
+
+resource "aws_subnet" "private_subnet" {
+  count=length(var.private_subnet_cidr_block)
+  vpc_id     = aws_vpc.main.id
+  cidr_block = var.private_subnet_cidr_block[count.index]
+  availability_zone = local.az_names[count.index]
+   
+    tags = merge (
+   local.common_tags, {
+   
+   Name = "${var.project}-${var.environment}-private-${local.az_names[count.index]}" #roboshop-dev-public-us-east-1a
+
+   },
+   var.private_subnet_tags
+  )
+}
+
+resource "aws_subnet" "database_subnet" {
+  count=length(var.datbase_subnet_cidr_block)
+  vpc_id     = aws_vpc.main.id
+  cidr_block = var.datbase_subnet_cidr_block[count.index]
+  availability_zone = local.az_names[count.index]
+   
+    tags = merge (
+   local.common_tags, {
+   
+   Name = "${var.project}-${var.environment}-private-${local.az_names[count.index]}" #roboshop-dev-public-us-east-1a
+
+   },
+   var.database_subnet_tags
   )
 }
